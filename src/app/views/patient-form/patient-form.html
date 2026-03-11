@@ -1,0 +1,80 @@
+<div class="container mt-4">
+    <h1>Formulario de paciente</h1>
+        <form [formGroup]="postForm">
+        <div class="form-group">
+            <label for="firstName">Nombre:</label>
+            <input  type="text" class="form-control" id="firstName" formControlName="firstName" required
+                placeholder="Ej: Cristian">
+        </div>
+        <div class="form-group">
+            <label for="lastName">Apellidos:</label>
+            <input type="text" class="form-control" id="lastName" formControlName="lastName" placeholder="Ej: Gonzaléz" required>
+        </div>
+
+        <label class="mt-3" for="typeDocument">Selecciona un tipo de documento:</label>
+        <select class="mb-3" id="typeDocument" name="typeDocument" required>
+            <option value="1">Cédula de ciudadanía</option>
+            <option value="2">Cédula de extranjería</option>
+            <option value="3">Tarjeta de identidad</option>
+        </select>
+
+        <div class="form-group">
+            <label for="numberDocument">Número de documento:</label>
+            <input type="text" class="form-control" id="numberDocument" formControlName="numberDocument"
+                placeholder="Ej: 1000238232" required>
+
+        </div>
+        <div class="form-group">
+            <label for="birthDate">Fecha de nacimiento:</label>
+            <input type="date" class="form-control" id="birthDate" formControlName="birthDate" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Correo Electrónico:</label>
+            <input type="email" class="form-control" id="email" aria-describedby="emailHelp" formControlName="email" required
+                placeholder="Ej: prueba@gmail.com">
+        </div>
+
+        <button (click)="enviarDatos()" type="submit" class="btn btn-primary mt-4">Enviar</button>
+    </form>
+
+    @if (flag) {
+        <form>
+        <fieldset disabled>
+            <legend>Información del usuario</legend>
+            @if(dataUser){
+                <div class="form-group">
+                <label for="name">Nombre:</label>
+                <input type="text" class="form-control" id="name" [value]="dataUser.firstName">
+            </div>
+
+            <div class="form-group">
+                <label for="SecondName">Apellidos:</label>
+                <input type="text" class="form-control" id="SecondName" [value]="dataUser.lastName">
+            </div>
+
+            <label class="mt-3" for="typeDocument">Selecciona un tipo de documento:</label>
+            <select class="mb-3" id="typeDocument" name="typeDocument">
+                <option value="1">Cédula de ciudadanía</option>
+                <option value="2">Cédula de extranjería</option>
+                <option value="3">Tarjeta de identidad</option>
+            </select>
+
+            <div class="form-group">
+                <label for="documentNumber">Número de documento:</label>
+                <input type="text" class="form-control" id="documentNumber" formControlName="documentNumber"
+                    [value]="dataUser.numberDocument">
+            </div>
+
+            <div class="form-group">
+                <label for="dateBirth">Fecha de nacimiento:</label>
+                <input type="date" class="form-control" id="dateBirth" [value]="dataUser.birthDate"> 
+            </div>
+
+            <div class="form-group">
+                <label for="emailUser">Correo Electrónico:</label>
+                <input type="text" class="form-control" id="emailUser" [value]="dataUser.email">
+            </div>
+            }
+        </fieldset>
+    </form>}
+</div>
